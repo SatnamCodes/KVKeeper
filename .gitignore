@@ -1,0 +1,103 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+wheels/
+pip-wheel-metadata/
+
+# C/CUDA extensions (kvkeeper/kernels/csrc)
+*.so
+*.o
+*.obj
+*.cubin
+*.ptx
+*.fatbin
+
+# Virtual environments
+.venv/
+venv/
+env/
+.python-version
+
+# Testing / coverage / tooling caches
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.benchmarks/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Profiling (nsys / ncu / torch profiler)
+*.nsys-rep
+*.ncu-rep
+*.qdrep
+*.sqlite
+*.prof
+*.pt.trace.json
+profiles/
+
+# Benchmark outputs and large data (keep .gitkeep placeholders)
+bench/results/
+bench/traces/*
+!bench/traces/.gitkeep
+*.parquet
+*.arrow
+
+# Model weights, checkpoints, KV spill files
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+models/
+checkpoints/
+nvme_cache/
+*.kvcache
+
+# Trained predictor artifacts
+*.lgbm
+*.joblib
+*.pkl
+
+# Local databases
+*.db
+*.db-journal
+
+# Logs
+*.log
+logs/
+wandb/
+mlruns/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Helm / deploy local artifacts
+deploy/helm/**/charts/*.tgz
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
