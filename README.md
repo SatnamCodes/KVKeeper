@@ -10,7 +10,11 @@ no HTTP API yet.
 
 ## Setup
 
-You need Python 3.11.
+You need Python 3.11. Start from the team repo:
+```bash
+git clone git@github.com:SatnamCodes/KVKeeper.git
+cd KVKeeper
+```
 
 On Windows (Git Bash):
 ```bash
@@ -34,9 +38,9 @@ pytest tests -q      # run the tests
 ruff check .         # check style and obvious bugs
 ```
 
-On Linux, macOS and CI, a `Makefile` gives short names: `make test`, `make lint`,
-`make fmt`, `make install`. Run `make` to list the targets. `make` is not
-installed on Windows by default, so use the plain commands there.
+On Linux, macOS and CI, a `Makefile` gives short names: `make install`,
+`make test`, `make lint`, `make clean`. Run `make` to list the targets. `make` is
+not installed on Windows by default, so use the plain commands there.
 
 ## Layout
 

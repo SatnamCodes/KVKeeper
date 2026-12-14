@@ -30,6 +30,6 @@ jobs:
       - name: Lint
         run: ruff check .
 
-      # Step 5: run all tests. Skip GPU and parity tests for now.
+      # Step 5: run all tests. They need no GPU and no model weights.
       - name: Test
         run: pytest tests -q
