@@ -1,0 +1,47 @@
+# Build system: the tool that turns this folder into an installable package.
+[build-system]
+requires = ["setuptools>=68"]          # setuptools is the standard builder.
+build-backend = "setuptools.build_meta" # the function setuptools uses to build.
+
+# Project metadata: what `pip install -e .` reads.
+[project]
+name = "kvkeeper"                       # the package name on disk and in pip.
+version = "0.1.0"                       # bump this when the API changes.
+description = "LLM inference server that schedules around agent tool-call pauses."
+readme = "README.md"                    # the long description shown by pip.
+requires-python = ">=3.11"              # the team stack is Python 3.11.
+dependencies = [                        # needed to run the server.
+    "fastapi",                          # the web framework for the API.
+    "uvicorn[standard]",                # the server that runs FastAPI.
+    "pydantic",                         # checks and converts request bodies.
+]
+
+# Optional groups: only installed when named, e.g. pip install -e ".[dev]".
+[project.optional-dependencies]
+dev = [
+    "pytest",                           # runs the tests.
+    "pytest-asyncio",                    # lets pytest run async test functions.
+    "httpx",                            # in-process client for API tests.
+    "ruff",                             # the linter and formatter.
+]
+
+# Package discovery: which folders belong to the package.
+[tool.setuptools.packages.find]
+include = ["kvkeeper*"]                 # only kvkeeper and its sub-packages.
+
+# Pytest settings: where the tests are and how async tests behave.
+[tool.pytest.ini_options]
+testpaths = ["tests"]                   # `pytest` with no arguments finds these.
+asyncio_mode = "auto"                   # async tests need no marker.
+asyncio_default_fixture_loop_scope = "function"  # async fixtures get a new loop per test.
+
+# Ruff settings: the linter used by `make lint` and CI.
+[tool.ruff]
+line-length = 100                       # long lines are cut at 100 characters.
+target-version = "py311"                # check for Python 3.11 only.
+
+# Which checks run. E = style errors, F = real bugs (unused names, bad imports).
+# Import-sorting and typing-modernisation rules are left out for now: they flag
+# B's files, and week 1 should not rework another owner's code.
+[tool.ruff.lint]
+select = ["E", "F"]
