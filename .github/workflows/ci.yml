@@ -1,0 +1,35 @@
+# CI: GitHub runs this file on every push and every pull request.
+name: CI
+
+# When to run. Pull requests and pushes to main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest              # a fresh Linux machine for each run.
+
+    steps:
+      # Step 1: copy this repo onto that machine.
+      - uses: actions/checkout@v4
+
+      # Step 2: install the Python version the team uses.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip                    # reuse downloaded packages between runs.
+
+      # Step 3: install the package and its dev tools in editable mode.
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      # Step 4: lint. A style error fails the build.
+      - name: Lint
+        run: ruff check .
+
+      # Step 5: run all tests. Skip GPU and parity tests for now.
+      - name: Test
+        run: pytest tests -q

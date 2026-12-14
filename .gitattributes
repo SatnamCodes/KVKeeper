@@ -1,0 +1,22 @@
+# Keep line endings the same for everybody.
+# Without this, Windows turns LF into CRLF and every diff shows the whole file.
+
+# Text files use LF on every machine.
+* text=auto eol=lf
+
+# These only run on Windows and need CRLF to work.
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Never touch these; they are not text.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.pdf  binary
+*.so   binary
+*.o    binary
+*.ptx  binary
+*.cubin binary
+*.safetensors binary
