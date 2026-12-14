@@ -1,0 +1,5 @@
+{"schema_version":1,"trace_id":"demo","session_id":"s1","turn":1,"arrival_ms":0.0,"prompt_tokens":512,"max_new_tokens":64,"tool_name":"search","tool_args":{"query":"paged kv cache"},"tool_latency_ms":180.0}
+{"schema_version":1,"trace_id":"demo","session_id":"s1","turn":2,"arrival_ms":420.0,"prompt_tokens":640,"max_new_tokens":64,"tool_name":"read_file","tool_args":{"path":"paged_attention.py"},"tool_latency_ms":95.5}
+{"schema_version":1,"trace_id":"demo","session_id":"s1","turn":3,"arrival_ms":610.0,"prompt_tokens":900,"max_new_tokens":32,"tool_name":"","tool_args":{},"tool_latency_ms":0.0}
+{"schema_version":1,"trace_id":"demo","session_id":"s2","turn":1,"arrival_ms":50.0,"prompt_tokens":256,"max_new_tokens":128,"tool_name":"run_tests","tool_args":{"target":"tests/unit"},"tool_latency_ms":1500.25}
+{"schema_version":1,"trace_id":"demo","session_id":"s2","turn":2,"arrival_ms":1700.0,"prompt_tokens":380,"max_new_tokens":96,"tool_name":"","tool_args":{},"tool_latency_ms":0.0}
